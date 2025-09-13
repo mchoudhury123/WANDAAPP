@@ -1,0 +1,45 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "nail-salon-crm",
+          "appId": "1:1084934404328:android:6ed343d635ac9b60a3b15d",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "nail-salon-crm",
+          "appId": "1:1084934404328:ios:9e851a1d1938fdd0a3b15d",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "nail-salon-crm",
+          "appId": "1:1084934404328:ios:9e851a1d1938fdd0a3b15d",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "nail-salon-crm",
+          "configurations": {
+            "android": "1:1084934404328:android:6ed343d635ac9b60a3b15d",
+            "ios": "1:1084934404328:ios:9e851a1d1938fdd0a3b15d",
+            "macos": "1:1084934404328:ios:9e851a1d1938fdd0a3b15d",
+            "web": "1:1084934404328:web:17b0800ae64bc69ca3b15d",
+            "windows": "1:1084934404328:web:61cc74aaeef8cf8da3b15d"
+          }
+        }
+      }
+    }
+  }
+}
