@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Firestore Connection</title>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <h1>Test Firestore Connection</h1>
+    <button onclick="testConnection()">Test Connection</button>
+    <button onclick="createTestStaff()">Create Test Staff</button>
+    <div id="output"></div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAgFCCTja8jE8FgUJuPCm9jDV5z93pq55k",
+            authDomain: "nail-salon-crm.firebaseapp.com",
+            projectId: "nail-salon-crm",
+            storageBucket: "nail-salon-crm.firebasestorage.app",
+            messagingSenderId: "1084934404328",
+            appId: "1:1084934404328:web:17b0800ae64bc69ca3b15d"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        function log(message) {
+            document.getElementById('output').innerHTML += '<p>' + message + '</p>';
+        }
+
+        async function testConnection() {
+            try {
+                log('Testing Firestore connection...');
+                
+                // Try to read from staff collection
+                const snapshot = await db.collection('staff').limit(1).get();
+                log('✅ Connection successful! Found ' + snapshot.docs.length + ' documents in staff collection.');
+                
+                if (snapshot.docs.length > 0) {
+                    log('Sample document: ' + JSON.stringify(snapshot.docs[0].data(), null, 2));
+                }
+            } catch (error) {
+                log('❌ Connection failed: ' + error.message);
+                log('Error code: ' + error.code);
+            }
+        }
+
+        async function createTestStaff() {
+            try {
+                log('Creating test staff user...');
+                
+                const testStaff = {
+                    role: 'staff',
+                    active: true,
+                    defaultWorksiteId: 'test-worksite-001',
+                    displayName: 'Test Staff',
+                    firstName: 'John',
+                    lastName: 'Doe',
+                    email: 'test@example.com',
+                    phone: '+974 1234 5678',
+                    password: 'password123',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                await db.collection('staff').doc('test-staff-001').set(testStaff);
+                log('✅ Test staff user created successfully!');
+                log('Email: test@example.com');
+                log('Password: password123');
+            } catch (error) {
+                log('❌ Failed to create test staff: ' + error.message);
+                log('Error code: ' + error.code);
+            }
+        }
+    </script>
+</body>
+</html>

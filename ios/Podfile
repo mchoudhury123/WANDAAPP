@@ -40,74 +40,80 @@ post_install do |installer|
     flutter_additional_ios_build_settings(target)
     target.build_configurations.each do |config|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
-      # Set the C++ standard to C++17
-      config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+      
+      # Compatibility settings for older Xcode versions (13/14)
+      config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++14'
       config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
       
-      # Fix gRPC compilation issues
-      if target.name.include?('gRPC') || target.name.include?('BoringSSL')
-        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++14'
-        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
-        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'GRPC_BAZEL_BUILD'
+      # Global fix for modular header issues
+      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      
+      # Fix BoringSSL-GRPC compilation issues
+      if target.name == 'BoringSSL-GRPC'
+        config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = 'YES'
+        config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
+        config.build_settings['CLANG_WARN_DOCUMENTATION_COMMENTS'] = 'NO'
         
-        # Fix template compilation issues with Xcode 16
-        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++14'
-        config.build_settings['GCC_C_LANGUAGE_STANDARD'] = 'c11'
-        config.build_settings['CLANG_WARN_OBJC_ROOT_CLASS'] = 'NO'
-        config.build_settings['CLANG_WARN_STRICT_PROTOTYPES'] = 'NO'
+        # Remove problematic compiler flags
+        config.build_settings['OTHER_CFLAGS'] ||= ['$(inherited)']
+        config.build_settings['OTHER_CFLAGS'] = config.build_settings['OTHER_CFLAGS'].reject { |flag| flag == '-G' }
+        config.build_settings['OTHER_CFLAGS'] = config.build_settings['OTHER_CFLAGS'].reject { |flag| flag.include?('-G') }
+        
+        config.build_settings['OTHER_CPLUSPLUSFLAGS'] ||= ['$(inherited)']
+        config.build_settings['OTHER_CPLUSPLUSFLAGS'] = config.build_settings['OTHER_CPLUSPLUSFLAGS'].reject { |flag| flag == '-G' }
+        config.build_settings['OTHER_CPLUSPLUSFLAGS'] = config.build_settings['OTHER_CPLUSPLUSFLAGS'].reject { |flag| flag.include?('-G') }
+      end
+      
+      # Disable problematic warnings for gRPC
+      if target.name.include?('gRPC') || target.name.include?('BoringSSL')
+        config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = 'YES'
+        config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
         config.build_settings['CLANG_WARN_DOCUMENTATION_COMMENTS'] = 'NO'
       end
-      
-      # Specific fix for BoringSSL-GRPC C11 requirements
-      if target.name == 'BoringSSL-GRPC'
-        config.build_settings['GCC_C_LANGUAGE_STANDARD'] = 'c11'
-        config.build_settings['CLANG_C_LANGUAGE_STANDARD'] = 'c11'
-        config.build_settings['OTHER_CFLAGS'] ||= ['$(inherited)']
-        config.build_settings['OTHER_CFLAGS'] = config.build_settings['OTHER_CFLAGS'].reject { |flag| flag.include?('-std=') }
-        config.build_settings['OTHER_CFLAGS'] << '-std=c11'
-        config.build_settings['OTHER_CPLUSPLUSFLAGS'] ||= ['$(inherited)']
-        config.build_settings['OTHER_CPLUSPLUSFLAGS'] = config.build_settings['OTHER_CPLUSPLUSFLAGS'].reject { |flag| flag.include?('-std=') }
-      end
-      
-      # Specific fix for gRPC-Core template issues
-      if target.name == 'gRPC-Core'
-        config.build_settings['OTHER_CPLUSPLUSFLAGS'] ||= ['$(inherited)']
-        config.build_settings['OTHER_CPLUSPLUSFLAGS'] << '-Wno-error=unused-command-line-argument'
-        config.build_settings['OTHER_CPLUSPLUSFLAGS'] << '-Wno-error=unused-function'
-        config.build_settings['OTHER_CPLUSPLUSFLAGS'] << '-Wno-error=unused-variable'
-      end
-      
-      # Fix compilation issues with Xcode 16
-      config.build_settings['GCC_WARN_INHIBIT_ALL_WARNINGS'] = 'YES'
-      config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
       
       # Enable library evolution for Firebase modules
       if target.name.include?('Firebase')
         config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
         config.build_settings['SWIFT_COMPILATION_MODE'] = 'wholemodule'
+        config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
       end
       
-      # Fix Flutter framework linking issues
-      config.build_settings['FRAMEWORK_SEARCH_PATHS'] ||= ['$(inherited)']
-      config.build_settings['FRAMEWORK_SEARCH_PATHS'] << '$(SRCROOT)/../build/ios/Debug-iphoneos'
-      config.build_settings['FRAMEWORK_SEARCH_PATHS'] << '$(SRCROOT)/../build/ios/Release-iphoneos'
-      config.build_settings['FRAMEWORK_SEARCH_PATHS'] << '$(SRCROOT)/../build/ios/Profile-iphoneos'
-      
-      # Fix geolocator_apple and other plugin issues
-      if target.name.include?('geolocator') || target.name.include?('flutter_secure_storage')
-        config.build_settings['HEADER_SEARCH_PATHS'] ||= ['$(inherited)']
-        config.build_settings['HEADER_SEARCH_PATHS'] << '$(SRCROOT)/../build/ios/Debug-iphoneos'
-        config.build_settings['HEADER_SEARCH_PATHS'] << '$(SRCROOT)/../build/ios/Release-iphoneos'
-        config.build_settings['HEADER_SEARCH_PATHS'] << '$(SRCROOT)/../build/ios/Profile-iphoneos'
+      # Fix Firebase Crashlytics modular header issues
+      if target.name.include?('firebase_crashlytics')
+        config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+        config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
       end
     end
+    
+    # Remove problematic compiler flags from source files
     if target.name == 'BoringSSL-GRPC'
       target.source_build_phase.files.each do |file|
         if file.settings && file.settings['COMPILER_FLAGS']
           flags = file.settings['COMPILER_FLAGS'].split
-          flags.reject! { |flag| flag == '-GCC_WARN_INHIBIT_ALL_WARNINGS' }
+          flags.reject! { |flag| flag == '-G' }
+          flags.reject! { |flag| flag.include?('-G') }
           file.settings['COMPILER_FLAGS'] = flags.join(' ')
         end
+      end
+    end
+  end
+  
+  # Fix gRPC template compilation issues
+  grpc_files = [
+    File.join(installer.sandbox.root, 'gRPC-Core/src/core/lib/promise/detail/basic_seq.h'),
+    File.join(installer.sandbox.root, 'gRPC-C++/src/core/lib/promise/detail/basic_seq.h')
+  ]
+  
+  grpc_files.each do |grpc_file|
+    if File.exist?(grpc_file)
+      begin
+        content = File.read(grpc_file)
+        content.gsub!('Traits::template CallSeqFactory', 'Traits::CallSeqFactory')
+        File.write(grpc_file, content)
+        puts "✅ Fixed gRPC template compilation issue in #{File.basename(File.dirname(File.dirname(File.dirname(grpc_file))))}"
+      rescue => e
+        puts "⚠️  Could not patch gRPC file: #{e.message}"
+        puts "   You may need to manually change Build System to Legacy in Xcode"
       end
     end
   end

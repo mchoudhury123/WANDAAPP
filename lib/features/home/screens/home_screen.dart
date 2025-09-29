@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/repositories/timeclock_repository.dart';
 import '../../../data/firestore_sources/shifts_firestore_source.dart';
 import '../../../data/firestore_sources/payroll_firestore_source.dart';
 import '../../../core/utils/date_utils.dart';
+import '../../schedule/providers/clock_records_provider.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -29,7 +31,8 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
         ),
-        child: Column(
+        child: SafeArea(
+          child: Column(
           children: [
             // Wanda Logo and Title Header
             Container(
@@ -296,13 +299,7 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         const SizedBox(width: 16),
                         Expanded(
-                          child: _buildStatCard(
-                            context,
-                            'Status',
-                            'Not Clocked In',
-                            Icons.access_time,
-                            Colors.orange,
-                          ),
+                          child: _buildClockStatusCard(context, ref),
                         ),
                       ],
                     ),
@@ -353,6 +350,7 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );
@@ -474,6 +472,206 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildClockStatusCard(BuildContext context, WidgetRef ref) {
+    final clockStatus = ref.watch(clockStatusProvider);
+    final todaysRecord = ref.watch(todaysClockRecordProvider);
+    
+    return todaysRecord.when(
+      data: (record) {
+        final status = record?.currentStatus;
+        
+        String statusText;
+        IconData statusIcon;
+        Color statusColor;
+        String? additionalInfo;
+        
+        if (status?.isOnShift == true) {
+          if (status?.isOnBreak == true) {
+            statusText = 'On Break';
+            statusIcon = Icons.coffee;
+            statusColor = Colors.blue;
+            if (status?.breakStartTime != null) {
+              final duration = DateTime.now().difference(status!.breakStartTime!);
+              final minutes = duration.inMinutes;
+              additionalInfo = '${minutes}min';
+            }
+          } else {
+            statusText = 'Clocked In';
+            statusIcon = Icons.work;
+            statusColor = Colors.green;
+            if (status?.shiftStartTime != null) {
+              final duration = DateTime.now().difference(status!.shiftStartTime!);
+              final hours = duration.inHours;
+              final minutes = duration.inMinutes % 60;
+              additionalInfo = '${hours}h ${minutes}m';
+            }
+          }
+        } else {
+          statusText = 'Clocked Out';
+          statusIcon = Icons.work_off;
+          statusColor = Colors.orange;
+          additionalInfo = null;
+        }
+        
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Colors.white.withOpacity(0.15),
+                Colors.white.withOpacity(0.05),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.2),
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: statusColor.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      statusIcon,
+                      color: statusColor,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Status',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.white.withOpacity(0.7),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        Text(
+                          statusText,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        if (additionalInfo != null) ...[
+                          Text(
+                            additionalInfo,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: statusColor.withOpacity(0.8),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+      loading: () => Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.white.withOpacity(0.15),
+              Colors.white.withOpacity(0.05),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: Colors.white.withOpacity(0.2),
+            width: 1,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.grey),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Status',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withOpacity(0.7),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const Text(
+                        'Loading...',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      error: (error, _) => _buildStatCard(
+        context,
+        'Status',
+        'Error',
+        Icons.error,
+        Colors.red,
       ),
     );
   }

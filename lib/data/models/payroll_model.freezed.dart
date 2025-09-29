@@ -12,8 +12,7 @@ part of 'payroll_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 PayrollModel _$PayrollModelFromJson(Map<String, dynamic> json) {
   return _PayrollModel.fromJson(json);
@@ -55,27 +54,25 @@ mixin _$PayrollModel {
 /// @nodoc
 abstract class $PayrollModelCopyWith<$Res> {
   factory $PayrollModelCopyWith(
-    PayrollModel value,
-    $Res Function(PayrollModel) then,
-  ) = _$PayrollModelCopyWithImpl<$Res, PayrollModel>;
+          PayrollModel value, $Res Function(PayrollModel) then) =
+      _$PayrollModelCopyWithImpl<$Res, PayrollModel>;
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    @TimestampConverter() DateTime periodStart,
-    @TimestampConverter() DateTime periodEnd,
-    double gross,
-    double net,
-    double commission,
-    double tips,
-    double deductions,
-    String currency,
-    String? payslipUrl,
-    String? status,
-    String? notes,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      @TimestampConverter() DateTime periodStart,
+      @TimestampConverter() DateTime periodEnd,
+      double gross,
+      double net,
+      double commission,
+      double tips,
+      double deductions,
+      String currency,
+      String? payslipUrl,
+      String? status,
+      String? notes,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -109,86 +106,68 @@ class _$PayrollModelCopyWithImpl<$Res, $Val extends PayrollModel>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-            staffId:
-                null == staffId
-                    ? _value.staffId
-                    : staffId // ignore: cast_nullable_to_non_nullable
-                        as String,
-            periodStart:
-                null == periodStart
-                    ? _value.periodStart
-                    : periodStart // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            periodEnd:
-                null == periodEnd
-                    ? _value.periodEnd
-                    : periodEnd // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            gross:
-                null == gross
-                    ? _value.gross
-                    : gross // ignore: cast_nullable_to_non_nullable
-                        as double,
-            net:
-                null == net
-                    ? _value.net
-                    : net // ignore: cast_nullable_to_non_nullable
-                        as double,
-            commission:
-                null == commission
-                    ? _value.commission
-                    : commission // ignore: cast_nullable_to_non_nullable
-                        as double,
-            tips:
-                null == tips
-                    ? _value.tips
-                    : tips // ignore: cast_nullable_to_non_nullable
-                        as double,
-            deductions:
-                null == deductions
-                    ? _value.deductions
-                    : deductions // ignore: cast_nullable_to_non_nullable
-                        as double,
-            currency:
-                null == currency
-                    ? _value.currency
-                    : currency // ignore: cast_nullable_to_non_nullable
-                        as String,
-            payslipUrl:
-                freezed == payslipUrl
-                    ? _value.payslipUrl
-                    : payslipUrl // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            status:
-                freezed == status
-                    ? _value.status
-                    : status // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            notes:
-                freezed == notes
-                    ? _value.notes
-                    : notes // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-            updatedAt:
-                freezed == updatedAt
-                    ? _value.updatedAt
-                    : updatedAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      periodStart: null == periodStart
+          ? _value.periodStart
+          : periodStart // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      periodEnd: null == periodEnd
+          ? _value.periodEnd
+          : periodEnd // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      gross: null == gross
+          ? _value.gross
+          : gross // ignore: cast_nullable_to_non_nullable
+              as double,
+      net: null == net
+          ? _value.net
+          : net // ignore: cast_nullable_to_non_nullable
+              as double,
+      commission: null == commission
+          ? _value.commission
+          : commission // ignore: cast_nullable_to_non_nullable
+              as double,
+      tips: null == tips
+          ? _value.tips
+          : tips // ignore: cast_nullable_to_non_nullable
+              as double,
+      deductions: null == deductions
+          ? _value.deductions
+          : deductions // ignore: cast_nullable_to_non_nullable
+              as double,
+      currency: null == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String,
+      payslipUrl: freezed == payslipUrl
+          ? _value.payslipUrl
+          : payslipUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String?,
+      notes: freezed == notes
+          ? _value.notes
+          : notes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
   }
 }
 
@@ -196,28 +175,26 @@ class _$PayrollModelCopyWithImpl<$Res, $Val extends PayrollModel>
 abstract class _$$PayrollModelImplCopyWith<$Res>
     implements $PayrollModelCopyWith<$Res> {
   factory _$$PayrollModelImplCopyWith(
-    _$PayrollModelImpl value,
-    $Res Function(_$PayrollModelImpl) then,
-  ) = __$$PayrollModelImplCopyWithImpl<$Res>;
+          _$PayrollModelImpl value, $Res Function(_$PayrollModelImpl) then) =
+      __$$PayrollModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    @TimestampConverter() DateTime periodStart,
-    @TimestampConverter() DateTime periodEnd,
-    double gross,
-    double net,
-    double commission,
-    double tips,
-    double deductions,
-    String currency,
-    String? payslipUrl,
-    String? status,
-    String? notes,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      @TimestampConverter() DateTime periodStart,
+      @TimestampConverter() DateTime periodEnd,
+      double gross,
+      double net,
+      double commission,
+      double tips,
+      double deductions,
+      String currency,
+      String? payslipUrl,
+      String? status,
+      String? notes,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -225,9 +202,8 @@ class __$$PayrollModelImplCopyWithImpl<$Res>
     extends _$PayrollModelCopyWithImpl<$Res, _$PayrollModelImpl>
     implements _$$PayrollModelImplCopyWith<$Res> {
   __$$PayrollModelImplCopyWithImpl(
-    _$PayrollModelImpl _value,
-    $Res Function(_$PayrollModelImpl) _then,
-  ) : super(_value, _then);
+      _$PayrollModelImpl _value, $Res Function(_$PayrollModelImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of PayrollModel
   /// with the given fields replaced by the non-null parameter values.
@@ -250,108 +226,90 @@ class __$$PayrollModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _$PayrollModelImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-        staffId:
-            null == staffId
-                ? _value.staffId
-                : staffId // ignore: cast_nullable_to_non_nullable
-                    as String,
-        periodStart:
-            null == periodStart
-                ? _value.periodStart
-                : periodStart // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        periodEnd:
-            null == periodEnd
-                ? _value.periodEnd
-                : periodEnd // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        gross:
-            null == gross
-                ? _value.gross
-                : gross // ignore: cast_nullable_to_non_nullable
-                    as double,
-        net:
-            null == net
-                ? _value.net
-                : net // ignore: cast_nullable_to_non_nullable
-                    as double,
-        commission:
-            null == commission
-                ? _value.commission
-                : commission // ignore: cast_nullable_to_non_nullable
-                    as double,
-        tips:
-            null == tips
-                ? _value.tips
-                : tips // ignore: cast_nullable_to_non_nullable
-                    as double,
-        deductions:
-            null == deductions
-                ? _value.deductions
-                : deductions // ignore: cast_nullable_to_non_nullable
-                    as double,
-        currency:
-            null == currency
-                ? _value.currency
-                : currency // ignore: cast_nullable_to_non_nullable
-                    as String,
-        payslipUrl:
-            freezed == payslipUrl
-                ? _value.payslipUrl
-                : payslipUrl // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        status:
-            freezed == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        notes:
-            freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-        updatedAt:
-            freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$PayrollModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      periodStart: null == periodStart
+          ? _value.periodStart
+          : periodStart // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      periodEnd: null == periodEnd
+          ? _value.periodEnd
+          : periodEnd // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      gross: null == gross
+          ? _value.gross
+          : gross // ignore: cast_nullable_to_non_nullable
+              as double,
+      net: null == net
+          ? _value.net
+          : net // ignore: cast_nullable_to_non_nullable
+              as double,
+      commission: null == commission
+          ? _value.commission
+          : commission // ignore: cast_nullable_to_non_nullable
+              as double,
+      tips: null == tips
+          ? _value.tips
+          : tips // ignore: cast_nullable_to_non_nullable
+              as double,
+      deductions: null == deductions
+          ? _value.deductions
+          : deductions // ignore: cast_nullable_to_non_nullable
+              as double,
+      currency: null == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String,
+      payslipUrl: freezed == payslipUrl
+          ? _value.payslipUrl
+          : payslipUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      status: freezed == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String?,
+      notes: freezed == notes
+          ? _value.notes
+          : notes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$PayrollModelImpl implements _PayrollModel {
-  const _$PayrollModelImpl({
-    required this.id,
-    required this.staffId,
-    @TimestampConverter() required this.periodStart,
-    @TimestampConverter() required this.periodEnd,
-    required this.gross,
-    required this.net,
-    required this.commission,
-    required this.tips,
-    required this.deductions,
-    required this.currency,
-    this.payslipUrl,
-    this.status,
-    this.notes,
-    @TimestampConverter() this.createdAt,
-    @TimestampConverter() this.updatedAt,
-  });
+  const _$PayrollModelImpl(
+      {required this.id,
+      required this.staffId,
+      @TimestampConverter() required this.periodStart,
+      @TimestampConverter() required this.periodEnd,
+      required this.gross,
+      required this.net,
+      required this.commission,
+      required this.tips,
+      required this.deductions,
+      required this.currency,
+      this.payslipUrl,
+      this.status,
+      this.notes,
+      @TimestampConverter() this.createdAt,
+      @TimestampConverter() this.updatedAt});
 
   factory _$PayrollModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$PayrollModelImplFromJson(json);
@@ -378,12 +336,12 @@ class _$PayrollModelImpl implements _PayrollModel {
   final double deductions;
   @override
   final String currency;
-  // 'QAR'
+// 'QAR'
   @override
   final String? payslipUrl;
   @override
   final String? status;
-  // 'pending', 'approved', 'paid'
+// 'pending', 'approved', 'paid'
   @override
   final String? notes;
   @override
@@ -431,23 +389,22 @@ class _$PayrollModelImpl implements _PayrollModel {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    staffId,
-    periodStart,
-    periodEnd,
-    gross,
-    net,
-    commission,
-    tips,
-    deductions,
-    currency,
-    payslipUrl,
-    status,
-    notes,
-    createdAt,
-    updatedAt,
-  );
+      runtimeType,
+      id,
+      staffId,
+      periodStart,
+      periodEnd,
+      gross,
+      net,
+      commission,
+      tips,
+      deductions,
+      currency,
+      payslipUrl,
+      status,
+      notes,
+      createdAt,
+      updatedAt);
 
   /// Create a copy of PayrollModel
   /// with the given fields replaced by the non-null parameter values.
@@ -459,28 +416,29 @@ class _$PayrollModelImpl implements _PayrollModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PayrollModelImplToJson(this);
+    return _$$PayrollModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _PayrollModel implements PayrollModel {
-  const factory _PayrollModel({
-    required final String id,
-    required final String staffId,
-    @TimestampConverter() required final DateTime periodStart,
-    @TimestampConverter() required final DateTime periodEnd,
-    required final double gross,
-    required final double net,
-    required final double commission,
-    required final double tips,
-    required final double deductions,
-    required final String currency,
-    final String? payslipUrl,
-    final String? status,
-    final String? notes,
-    @TimestampConverter() final DateTime? createdAt,
-    @TimestampConverter() final DateTime? updatedAt,
-  }) = _$PayrollModelImpl;
+  const factory _PayrollModel(
+      {required final String id,
+      required final String staffId,
+      @TimestampConverter() required final DateTime periodStart,
+      @TimestampConverter() required final DateTime periodEnd,
+      required final double gross,
+      required final double net,
+      required final double commission,
+      required final double tips,
+      required final double deductions,
+      required final String currency,
+      final String? payslipUrl,
+      final String? status,
+      final String? notes,
+      @TimestampConverter() final DateTime? createdAt,
+      @TimestampConverter() final DateTime? updatedAt}) = _$PayrollModelImpl;
 
   factory _PayrollModel.fromJson(Map<String, dynamic> json) =
       _$PayrollModelImpl.fromJson;

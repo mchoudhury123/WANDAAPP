@@ -1,0 +1,19 @@
+{
+  "" : {
+    "diagnostics" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests-primary.dia",
+    "emit-module-dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests-primary-emit-module.dia",
+    "pch" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests-primary.swiftdeps"
+  },
+  "/Users/mohammedchoudhury/staff_app_demo/ios/RunnerTests/RunnerTests.swift" : {
+    "const-values" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.swiftconstvalues",
+    "dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.d",
+    "diagnostics" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.dia",
+    "index-unit-output-path" : "/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.o",
+    "llvm-bc" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.bc",
+    "object" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.o",
+    "swift-dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests.swiftdeps",
+    "swiftmodule" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Runner.build/Debug-iphoneos/RunnerTests.build/Objects-normal/arm64/RunnerTests~partial.swiftmodule"
+  }
+}

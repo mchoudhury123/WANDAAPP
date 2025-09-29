@@ -12,8 +12,7 @@ part of 'timeclock_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 TimeClockModel _$TimeClockModelFromJson(Map<String, dynamic> json) {
   return _TimeClockModel.fromJson(json);
@@ -48,22 +47,20 @@ mixin _$TimeClockModel {
 /// @nodoc
 abstract class $TimeClockModelCopyWith<$Res> {
   factory $TimeClockModelCopyWith(
-    TimeClockModel value,
-    $Res Function(TimeClockModel) then,
-  ) = _$TimeClockModelCopyWithImpl<$Res, TimeClockModel>;
+          TimeClockModel value, $Res Function(TimeClockModel) then) =
+      _$TimeClockModelCopyWithImpl<$Res, TimeClockModel>;
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    String? shiftId,
-    String type,
-    @TimestampConverter() DateTime timestamp,
-    String worksiteId,
-    GeoLocation geo,
-    String method,
-    String? notes,
-    @TimestampConverter() DateTime? createdAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      String? shiftId,
+      String type,
+      @TimestampConverter() DateTime timestamp,
+      String worksiteId,
+      GeoLocation geo,
+      String method,
+      String? notes,
+      @TimestampConverter() DateTime? createdAt});
 
   $GeoLocationCopyWith<$Res> get geo;
 }
@@ -94,61 +91,48 @@ class _$TimeClockModelCopyWithImpl<$Res, $Val extends TimeClockModel>
     Object? notes = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-            staffId:
-                null == staffId
-                    ? _value.staffId
-                    : staffId // ignore: cast_nullable_to_non_nullable
-                        as String,
-            shiftId:
-                freezed == shiftId
-                    ? _value.shiftId
-                    : shiftId // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            type:
-                null == type
-                    ? _value.type
-                    : type // ignore: cast_nullable_to_non_nullable
-                        as String,
-            timestamp:
-                null == timestamp
-                    ? _value.timestamp
-                    : timestamp // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            worksiteId:
-                null == worksiteId
-                    ? _value.worksiteId
-                    : worksiteId // ignore: cast_nullable_to_non_nullable
-                        as String,
-            geo:
-                null == geo
-                    ? _value.geo
-                    : geo // ignore: cast_nullable_to_non_nullable
-                        as GeoLocation,
-            method:
-                null == method
-                    ? _value.method
-                    : method // ignore: cast_nullable_to_non_nullable
-                        as String,
-            notes:
-                freezed == notes
-                    ? _value.notes
-                    : notes // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      shiftId: freezed == shiftId
+          ? _value.shiftId
+          : shiftId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      timestamp: null == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      worksiteId: null == worksiteId
+          ? _value.worksiteId
+          : worksiteId // ignore: cast_nullable_to_non_nullable
+              as String,
+      geo: null == geo
+          ? _value.geo
+          : geo // ignore: cast_nullable_to_non_nullable
+              as GeoLocation,
+      method: null == method
+          ? _value.method
+          : method // ignore: cast_nullable_to_non_nullable
+              as String,
+      notes: freezed == notes
+          ? _value.notes
+          : notes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
   }
 
   /// Create a copy of TimeClockModel
@@ -165,24 +149,22 @@ class _$TimeClockModelCopyWithImpl<$Res, $Val extends TimeClockModel>
 /// @nodoc
 abstract class _$$TimeClockModelImplCopyWith<$Res>
     implements $TimeClockModelCopyWith<$Res> {
-  factory _$$TimeClockModelImplCopyWith(
-    _$TimeClockModelImpl value,
-    $Res Function(_$TimeClockModelImpl) then,
-  ) = __$$TimeClockModelImplCopyWithImpl<$Res>;
+  factory _$$TimeClockModelImplCopyWith(_$TimeClockModelImpl value,
+          $Res Function(_$TimeClockModelImpl) then) =
+      __$$TimeClockModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    String? shiftId,
-    String type,
-    @TimestampConverter() DateTime timestamp,
-    String worksiteId,
-    GeoLocation geo,
-    String method,
-    String? notes,
-    @TimestampConverter() DateTime? createdAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      String? shiftId,
+      String type,
+      @TimestampConverter() DateTime timestamp,
+      String worksiteId,
+      GeoLocation geo,
+      String method,
+      String? notes,
+      @TimestampConverter() DateTime? createdAt});
 
   @override
   $GeoLocationCopyWith<$Res> get geo;
@@ -193,9 +175,8 @@ class __$$TimeClockModelImplCopyWithImpl<$Res>
     extends _$TimeClockModelCopyWithImpl<$Res, _$TimeClockModelImpl>
     implements _$$TimeClockModelImplCopyWith<$Res> {
   __$$TimeClockModelImplCopyWithImpl(
-    _$TimeClockModelImpl _value,
-    $Res Function(_$TimeClockModelImpl) _then,
-  ) : super(_value, _then);
+      _$TimeClockModelImpl _value, $Res Function(_$TimeClockModelImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of TimeClockModel
   /// with the given fields replaced by the non-null parameter values.
@@ -213,78 +194,65 @@ class __$$TimeClockModelImplCopyWithImpl<$Res>
     Object? notes = freezed,
     Object? createdAt = freezed,
   }) {
-    return _then(
-      _$TimeClockModelImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-        staffId:
-            null == staffId
-                ? _value.staffId
-                : staffId // ignore: cast_nullable_to_non_nullable
-                    as String,
-        shiftId:
-            freezed == shiftId
-                ? _value.shiftId
-                : shiftId // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        type:
-            null == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                    as String,
-        timestamp:
-            null == timestamp
-                ? _value.timestamp
-                : timestamp // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        worksiteId:
-            null == worksiteId
-                ? _value.worksiteId
-                : worksiteId // ignore: cast_nullable_to_non_nullable
-                    as String,
-        geo:
-            null == geo
-                ? _value.geo
-                : geo // ignore: cast_nullable_to_non_nullable
-                    as GeoLocation,
-        method:
-            null == method
-                ? _value.method
-                : method // ignore: cast_nullable_to_non_nullable
-                    as String,
-        notes:
-            freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$TimeClockModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      shiftId: freezed == shiftId
+          ? _value.shiftId
+          : shiftId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      timestamp: null == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      worksiteId: null == worksiteId
+          ? _value.worksiteId
+          : worksiteId // ignore: cast_nullable_to_non_nullable
+              as String,
+      geo: null == geo
+          ? _value.geo
+          : geo // ignore: cast_nullable_to_non_nullable
+              as GeoLocation,
+      method: null == method
+          ? _value.method
+          : method // ignore: cast_nullable_to_non_nullable
+              as String,
+      notes: freezed == notes
+          ? _value.notes
+          : notes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TimeClockModelImpl implements _TimeClockModel {
-  const _$TimeClockModelImpl({
-    required this.id,
-    required this.staffId,
-    this.shiftId,
-    required this.type,
-    @TimestampConverter() required this.timestamp,
-    required this.worksiteId,
-    required this.geo,
-    required this.method,
-    this.notes,
-    @TimestampConverter() this.createdAt,
-  });
+  const _$TimeClockModelImpl(
+      {required this.id,
+      required this.staffId,
+      this.shiftId,
+      required this.type,
+      @TimestampConverter() required this.timestamp,
+      required this.worksiteId,
+      required this.geo,
+      required this.method,
+      this.notes,
+      @TimestampConverter() this.createdAt});
 
   factory _$TimeClockModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$TimeClockModelImplFromJson(json);
@@ -297,7 +265,7 @@ class _$TimeClockModelImpl implements _TimeClockModel {
   final String? shiftId;
   @override
   final String type;
-  // 'in' or 'out'
+// 'in' or 'out'
   @override
   @TimestampConverter()
   final DateTime timestamp;
@@ -307,7 +275,7 @@ class _$TimeClockModelImpl implements _TimeClockModel {
   final GeoLocation geo;
   @override
   final String method;
-  // 'mobile', 'web', 'manual'
+// 'mobile', 'web', 'manual'
   @override
   final String? notes;
   @override
@@ -341,19 +309,8 @@ class _$TimeClockModelImpl implements _TimeClockModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    staffId,
-    shiftId,
-    type,
-    timestamp,
-    worksiteId,
-    geo,
-    method,
-    notes,
-    createdAt,
-  );
+  int get hashCode => Object.hash(runtimeType, id, staffId, shiftId, type,
+      timestamp, worksiteId, geo, method, notes, createdAt);
 
   /// Create a copy of TimeClockModel
   /// with the given fields replaced by the non-null parameter values.
@@ -362,29 +319,28 @@ class _$TimeClockModelImpl implements _TimeClockModel {
   @pragma('vm:prefer-inline')
   _$$TimeClockModelImplCopyWith<_$TimeClockModelImpl> get copyWith =>
       __$$TimeClockModelImplCopyWithImpl<_$TimeClockModelImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TimeClockModelImplToJson(this);
+    return _$$TimeClockModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _TimeClockModel implements TimeClockModel {
-  const factory _TimeClockModel({
-    required final String id,
-    required final String staffId,
-    final String? shiftId,
-    required final String type,
-    @TimestampConverter() required final DateTime timestamp,
-    required final String worksiteId,
-    required final GeoLocation geo,
-    required final String method,
-    final String? notes,
-    @TimestampConverter() final DateTime? createdAt,
-  }) = _$TimeClockModelImpl;
+  const factory _TimeClockModel(
+      {required final String id,
+      required final String staffId,
+      final String? shiftId,
+      required final String type,
+      @TimestampConverter() required final DateTime timestamp,
+      required final String worksiteId,
+      required final GeoLocation geo,
+      required final String method,
+      final String? notes,
+      @TimestampConverter() final DateTime? createdAt}) = _$TimeClockModelImpl;
 
   factory _TimeClockModel.fromJson(Map<String, dynamic> json) =
       _$TimeClockModelImpl.fromJson;
@@ -443,9 +399,8 @@ mixin _$GeoLocation {
 /// @nodoc
 abstract class $GeoLocationCopyWith<$Res> {
   factory $GeoLocationCopyWith(
-    GeoLocation value,
-    $Res Function(GeoLocation) then,
-  ) = _$GeoLocationCopyWithImpl<$Res, GeoLocation>;
+          GeoLocation value, $Res Function(GeoLocation) then) =
+      _$GeoLocationCopyWithImpl<$Res, GeoLocation>;
   @useResult
   $Res call({double lat, double lng, double accuracy});
 }
@@ -464,27 +419,25 @@ class _$GeoLocationCopyWithImpl<$Res, $Val extends GeoLocation>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? lat = null, Object? lng = null, Object? accuracy = null}) {
-    return _then(
-      _value.copyWith(
-            lat:
-                null == lat
-                    ? _value.lat
-                    : lat // ignore: cast_nullable_to_non_nullable
-                        as double,
-            lng:
-                null == lng
-                    ? _value.lng
-                    : lng // ignore: cast_nullable_to_non_nullable
-                        as double,
-            accuracy:
-                null == accuracy
-                    ? _value.accuracy
-                    : accuracy // ignore: cast_nullable_to_non_nullable
-                        as double,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? lat = null,
+    Object? lng = null,
+    Object? accuracy = null,
+  }) {
+    return _then(_value.copyWith(
+      lat: null == lat
+          ? _value.lat
+          : lat // ignore: cast_nullable_to_non_nullable
+              as double,
+      lng: null == lng
+          ? _value.lng
+          : lng // ignore: cast_nullable_to_non_nullable
+              as double,
+      accuracy: null == accuracy
+          ? _value.accuracy
+          : accuracy // ignore: cast_nullable_to_non_nullable
+              as double,
+    ) as $Val);
   }
 }
 
@@ -492,9 +445,8 @@ class _$GeoLocationCopyWithImpl<$Res, $Val extends GeoLocation>
 abstract class _$$GeoLocationImplCopyWith<$Res>
     implements $GeoLocationCopyWith<$Res> {
   factory _$$GeoLocationImplCopyWith(
-    _$GeoLocationImpl value,
-    $Res Function(_$GeoLocationImpl) then,
-  ) = __$$GeoLocationImplCopyWithImpl<$Res>;
+          _$GeoLocationImpl value, $Res Function(_$GeoLocationImpl) then) =
+      __$$GeoLocationImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({double lat, double lng, double accuracy});
@@ -505,45 +457,40 @@ class __$$GeoLocationImplCopyWithImpl<$Res>
     extends _$GeoLocationCopyWithImpl<$Res, _$GeoLocationImpl>
     implements _$$GeoLocationImplCopyWith<$Res> {
   __$$GeoLocationImplCopyWithImpl(
-    _$GeoLocationImpl _value,
-    $Res Function(_$GeoLocationImpl) _then,
-  ) : super(_value, _then);
+      _$GeoLocationImpl _value, $Res Function(_$GeoLocationImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of GeoLocation
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? lat = null, Object? lng = null, Object? accuracy = null}) {
-    return _then(
-      _$GeoLocationImpl(
-        lat:
-            null == lat
-                ? _value.lat
-                : lat // ignore: cast_nullable_to_non_nullable
-                    as double,
-        lng:
-            null == lng
-                ? _value.lng
-                : lng // ignore: cast_nullable_to_non_nullable
-                    as double,
-        accuracy:
-            null == accuracy
-                ? _value.accuracy
-                : accuracy // ignore: cast_nullable_to_non_nullable
-                    as double,
-      ),
-    );
+  $Res call({
+    Object? lat = null,
+    Object? lng = null,
+    Object? accuracy = null,
+  }) {
+    return _then(_$GeoLocationImpl(
+      lat: null == lat
+          ? _value.lat
+          : lat // ignore: cast_nullable_to_non_nullable
+              as double,
+      lng: null == lng
+          ? _value.lng
+          : lng // ignore: cast_nullable_to_non_nullable
+              as double,
+      accuracy: null == accuracy
+          ? _value.accuracy
+          : accuracy // ignore: cast_nullable_to_non_nullable
+              as double,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$GeoLocationImpl implements _GeoLocation {
-  const _$GeoLocationImpl({
-    required this.lat,
-    required this.lng,
-    required this.accuracy,
-  });
+  const _$GeoLocationImpl(
+      {required this.lat, required this.lng, required this.accuracy});
 
   factory _$GeoLocationImpl.fromJson(Map<String, dynamic> json) =>
       _$$GeoLocationImplFromJson(json);
@@ -585,16 +532,17 @@ class _$GeoLocationImpl implements _GeoLocation {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$GeoLocationImplToJson(this);
+    return _$$GeoLocationImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _GeoLocation implements GeoLocation {
-  const factory _GeoLocation({
-    required final double lat,
-    required final double lng,
-    required final double accuracy,
-  }) = _$GeoLocationImpl;
+  const factory _GeoLocation(
+      {required final double lat,
+      required final double lng,
+      required final double accuracy}) = _$GeoLocationImpl;
 
   factory _GeoLocation.fromJson(Map<String, dynamic> json) =
       _$GeoLocationImpl.fromJson;

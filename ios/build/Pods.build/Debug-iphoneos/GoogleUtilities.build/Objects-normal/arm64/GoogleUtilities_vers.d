@@ -1,0 +1,3 @@
+dependencies: \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/GoogleUtilities.build/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/GoogleUtilities.build/DerivedSources/GoogleUtilities_vers.c

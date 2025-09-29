@@ -17,25 +17,24 @@ _$TimeClockModelImpl _$$TimeClockModelImplFromJson(Map<String, dynamic> json) =>
       geo: GeoLocation.fromJson(json['geo'] as Map<String, dynamic>),
       method: json['method'] as String,
       notes: json['notes'] as String?,
-      createdAt: const TimestampConverter().fromJson(
-        json['createdAt'] as Timestamp?,
-      ),
+      createdAt:
+          const TimestampConverter().fromJson(json['createdAt'] as Timestamp?),
     );
 
 Map<String, dynamic> _$$TimeClockModelImplToJson(
-  _$TimeClockModelImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'staffId': instance.staffId,
-  'shiftId': instance.shiftId,
-  'type': instance.type,
-  'timestamp': instance.timestamp.toIso8601String(),
-  'worksiteId': instance.worksiteId,
-  'geo': instance.geo,
-  'method': instance.method,
-  'notes': instance.notes,
-  'createdAt': const TimestampConverter().toJson(instance.createdAt),
-};
+        _$TimeClockModelImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'staffId': instance.staffId,
+      'shiftId': instance.shiftId,
+      'type': instance.type,
+      'timestamp': instance.timestamp.toIso8601String(),
+      'worksiteId': instance.worksiteId,
+      'geo': instance.geo,
+      'method': instance.method,
+      'notes': instance.notes,
+      'createdAt': const TimestampConverter().toJson(instance.createdAt),
+    };
 
 _$GeoLocationImpl _$$GeoLocationImplFromJson(Map<String, dynamic> json) =>
     _$GeoLocationImpl(

@@ -1,0 +1,8 @@
+dependencies: \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/firebase_core.build/module.modulemap \
+  /Users/mohammedchoudhury/.pub-cache/hosted/pub.dev/firebase_core-2.32.0/ios/Classes/messages.g.m \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/Target\ Support\ Files/firebase_core/firebase_core-prefix.pch \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/UIKit.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/mohammedchoudhury/.pub-cache/hosted/pub.dev/firebase_core-2.32.0/ios/Classes/messages.g.h \
+  /opt/homebrew/Caskroom/flutter/3.29.2/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64/Flutter.framework/Modules/module.modulemap

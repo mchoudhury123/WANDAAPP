@@ -1,0 +1,21 @@
+{
+  "" : {
+    "const-values" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary.swiftconstvalues",
+    "dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary.d",
+    "diagnostics" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary.dia",
+    "emit-module-dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary-emit-module.dia",
+    "pch" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseSharedSwift-primary.swiftdeps"
+  },
+  "/Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseSharedSwift/FirebaseSharedSwift/Sources/FirebaseRemoteConfigValueDecoding.swift" : {
+    "index-unit-output-path" : "/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseRemoteConfigValueDecoding.o",
+    "llvm-bc" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseRemoteConfigValueDecoding.bc",
+    "object" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseRemoteConfigValueDecoding.o"
+  },
+  "/Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseSharedSwift/FirebaseSharedSwift/Sources/third_party/FirebaseDataEncoder/FirebaseDataEncoder.swift" : {
+    "index-unit-output-path" : "/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseDataEncoder.o",
+    "llvm-bc" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseDataEncoder.bc",
+    "object" : "/Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseSharedSwift.build/Objects-normal/arm64/FirebaseDataEncoder.o"
+  }
+}

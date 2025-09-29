@@ -1,0 +1,34 @@
+dependencies: \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/testing_hooks.cc \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/testing_hooks.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/api/listener_registration.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/remote/bloom_filter.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/nanopb/byte_string.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/nanopb/pb.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/comparison.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/meta/type_traits.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/attributes.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/config.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/options.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/policy_checks.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/strings/string_view.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/nullability.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/internal/nullability_impl.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/internal/throw_delegate.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/macros.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/optimization.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/port.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/statusor.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/include/firebase/firestore/firestore_errors.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/status.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/status_fwd.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/statusor_internals.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestoreInternal/Firestore/core/src/util/no_destructor.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/types/optional.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/utility/utility.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/internal/inline_variable.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/internal/identity.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/base/internal/invoke.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/types/bad_optional_access.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/types/internal/optional.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/abseil/absl.framework/Headers/memory/memory.h

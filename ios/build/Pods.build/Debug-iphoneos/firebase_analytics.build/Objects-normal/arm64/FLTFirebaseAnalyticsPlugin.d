@@ -1,0 +1,18 @@
+dependencies: \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/XCFrameworkIntermediates/FirebaseAnalytics/AdIdSupport/FirebaseAnalytics.framework/Modules/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseFirestore.build/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/firebase_analytics.build/module.modulemap \
+  /Users/mohammedchoudhury/.pub-cache/hosted/pub.dev/firebase_analytics-10.10.7/ios/Classes/FLTFirebaseAnalyticsPlugin.m \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/Target\ Support\ Files/firebase_analytics/firebase_analytics-prefix.pch \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/UIKit.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/DarwinFoundation1.modulemap \
+  /Users/mohammedchoudhury/.pub-cache/hosted/pub.dev/firebase_analytics-10.10.7/ios/Classes/FLTFirebaseAnalyticsPlugin.h \
+  /opt/homebrew/Caskroom/flutter/3.29.2/flutter/bin/cache/artifacts/engine/ios/Flutter.xcframework/ios-arm64/Flutter.framework/Modules/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/firebase_core.build/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseCore.build/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/Headers/Public/Firebase/Firebase.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Debug-iphoneos/XCFrameworkIntermediates/FirebaseAnalytics/AdIdSupport/FirebaseAnalytics.framework/Headers/FirebaseAnalytics.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseFirestore/FirebaseFirestoreInternal/FirebaseFirestore/FirebaseFirestore.h \
+  /Users/mohammedchoudhury/staff_app_demo/ios/build/Pods.build/Debug-iphoneos/FirebaseInstallations.build/module.modulemap \
+  /Users/mohammedchoudhury/staff_app_demo/ios/Pods/FirebaseInstallations/FirebaseInstallations/Source/Library/Public/FirebaseInstallations/FirebaseInstallations.h

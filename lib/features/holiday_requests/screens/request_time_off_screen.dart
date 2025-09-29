@@ -44,7 +44,8 @@ class _RequestTimeOffScreenState extends ConsumerState<RequestTimeOffScreen> {
             ],
           ),
         ),
-        child: Column(
+        child: SafeArea(
+          child: Column(
           children: [
             // Custom App Bar
             Container(
@@ -313,6 +314,7 @@ class _RequestTimeOffScreenState extends ConsumerState<RequestTimeOffScreen> {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

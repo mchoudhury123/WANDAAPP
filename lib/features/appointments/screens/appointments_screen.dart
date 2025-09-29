@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import '../../../data/repositories/auth_repository.dart';
+import '../../../data/models/appointment_model.dart';
+import '../providers/appointments_provider.dart';
 
 class AppointmentsScreen extends ConsumerStatefulWidget {
   const AppointmentsScreen({super.key});
@@ -30,7 +33,8 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
             ],
           ),
         ),
-        child: Column(
+        child: SafeArea(
+          child: Column(
           children: [
             // Custom App Bar
             Container(
@@ -88,6 +92,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
             ),
           ],
         ),
+        ),
       ),
     );
   }
@@ -128,12 +133,22 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
   }
 
   Widget _buildAppointmentsContent() {
+    // Get the appropriate provider based on selected filter
+    final appointmentsAsync = _selectedFilter == 'Today'
+        ? ref.watch(todaysAppointmentsProvider)
+        : _selectedFilter == 'This Week'
+            ? ref.watch(thisWeekAppointmentsProvider)
+            : ref.watch(allAppointmentsProvider);
+
+    final statsAsync = ref.watch(appointmentStatsProvider);
+    final revenueAsync = ref.watch(revenueProvider);
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Today's Appointments
+          // Appointments List
           Container(
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.1),
@@ -186,32 +201,24 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  // Sample appointment data - replace with real Firestore data
-                  _buildAppointmentCard(
-                    'Sarah Johnson',
-                    'Manicure & Pedicure',
-                    '10:00 AM - 11:30 AM',
-                    'Station 1',
-                    Colors.blue,
-                    'Confirmed',
-                  ),
-                  const SizedBox(height: 12),
-                  _buildAppointmentCard(
-                    'Ahmed Al-Rashid',
-                    'Gel Polish',
-                    '2:00 PM - 3:00 PM',
-                    'Station 2',
-                    Colors.green,
-                    'Confirmed',
-                  ),
-                  const SizedBox(height: 12),
-                  _buildAppointmentCard(
-                    'Fatima Hassan',
-                    'Nail Art',
-                    '4:00 PM - 5:30 PM',
-                    'Station 3',
-                    Colors.purple,
-                    'Pending',
+                  // Real appointment data from Firestore
+                  appointmentsAsync.when(
+                    data: (appointments) {
+                      if (appointments.isEmpty) {
+                        return _buildNoAppointmentsMessage();
+                      }
+                      
+                      return Column(
+                        children: appointments
+                            .map((appointment) => Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: _buildAppointmentCard(appointment),
+                                ))
+                            .toList(),
+                      );
+                    },
+                    loading: () => _buildLoadingAppointments(),
+                    error: (error, stack) => _buildErrorAppointments(error.toString()),
                   ),
                 ],
               ),
@@ -249,48 +256,71 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildStatCard(
-                          'Total Appointments',
-                          '8',
-                          Icons.event_available,
-                          Colors.blue,
+                  // Real stats data from Firestore
+                  statsAsync.when(
+                    data: (stats) => Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildStatCard(
+                                'Total Appointments',
+                                '${stats['total'] ?? 0}',
+                                Icons.event_available,
+                                Colors.blue,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _buildStatCard(
+                                'Completed',
+                                '${stats['completed'] ?? 0}',
+                                Icons.check_circle,
+                                Colors.green,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _buildStatCard(
-                          'Completed',
-                          '5',
-                          Icons.check_circle,
-                          Colors.green,
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildStatCard(
+                                'Pending',
+                                '${stats['pending'] ?? 0}',
+                                Icons.schedule,
+                                Colors.orange,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: revenueAsync.when(
+                                data: (revenue) => _buildStatCard(
+                                  'Revenue',
+                                  'QAR ${revenue.toStringAsFixed(0)}',
+                                  Icons.account_balance_wallet,
+                                  Colors.purple,
+                                ),
+                                loading: () => _buildStatCard(
+                                  'Revenue',
+                                  'Loading...',
+                                  Icons.account_balance_wallet,
+                                  Colors.purple,
+                                ),
+                                error: (error, stack) => _buildStatCard(
+                                  'Revenue',
+                                  'QAR 0',
+                                  Icons.account_balance_wallet,
+                                  Colors.purple,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildStatCard(
-                          'Pending',
-                          '2',
-                          Icons.schedule,
-                          Colors.orange,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _buildStatCard(
-                          'Revenue',
-                          'QAR 1,200',
-                          Icons.account_balance_wallet,
-                          Colors.purple,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
+                    loading: () => _buildLoadingStats(),
+                    error: (error, stack) => _buildErrorStats(),
                   ),
                 ],
               ),
@@ -388,14 +418,15 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
     );
   }
 
-  Widget _buildAppointmentCard(
-    String clientName,
-    String service,
-    String time,
-    String station,
-    Color color,
-    String status,
-  ) {
+  Widget _buildAppointmentCard(AppointmentModel appointment) {
+    final color = _getStatusColor(appointment.status);
+    final statusText = _getStatusText(appointment.status);
+    final timeText = appointment.startTime != null && appointment.endTime != null
+        ? '${DateFormat('h:mm a').format(appointment.startTime!)} - ${DateFormat('h:mm a').format(appointment.endTime!)}'
+        : 'Time not specified';
+    final serviceText = appointment.services.isNotEmpty 
+        ? appointment.services.join(', ') 
+        : appointment.service ?? 'Service not specified';
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -422,7 +453,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  clientName,
+                  appointment.clientName ?? 'Client name not specified',
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -431,7 +462,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  service,
+                  serviceText,
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.white.withOpacity(0.8),
@@ -439,30 +470,31 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  time,
+                  timeText,
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.white.withOpacity(0.6),
                   ),
                 ),
-                Text(
-                  station,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.white.withOpacity(0.6),
+                if (appointment.station != null)
+                  Text(
+                    appointment.station!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white.withOpacity(0.6),
+                    ),
                   ),
-                ),
               ],
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: status == 'Confirmed' ? Colors.green : Colors.orange,
+              color: color,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
-              status,
+              statusText,
               style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
@@ -550,4 +582,166 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
       ),
     );
   }
+
+  // Helper methods for appointment status
+  Color _getStatusColor(AppointmentStatus status) {
+    switch (status) {
+      case AppointmentStatus.confirmed:
+        return Colors.green;
+      case AppointmentStatus.completed:
+        return Colors.blue;
+      case AppointmentStatus.pending:
+        return Colors.orange;
+      case AppointmentStatus.inProgress:
+        return Colors.purple;
+      case AppointmentStatus.cancelled:
+        return Colors.red;
+      case AppointmentStatus.noShow:
+        return Colors.grey;
+    }
+  }
+
+  String _getStatusText(AppointmentStatus status) {
+    switch (status) {
+      case AppointmentStatus.confirmed:
+        return 'Confirmed';
+      case AppointmentStatus.completed:
+        return 'Completed';
+      case AppointmentStatus.pending:
+        return 'Pending';
+      case AppointmentStatus.inProgress:
+        return 'In Progress';
+      case AppointmentStatus.cancelled:
+        return 'Cancelled';
+      case AppointmentStatus.noShow:
+        return 'No Show';
+    }
+  }
+
+  // Loading and error state widgets
+  Widget _buildNoAppointmentsMessage() {
+    return Center(
+      child: Column(
+        children: [
+          Icon(
+            Icons.event_busy,
+            size: 48,
+            color: Colors.white.withOpacity(0.5),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'No appointments found',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.white.withOpacity(0.7),
+            ),
+          ),
+          Text(
+            'Appointments will appear here when scheduled',
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.white.withOpacity(0.5),
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoadingAppointments() {
+    return Column(
+      children: List.generate(3, (index) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Container(
+          height: 80,
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Center(
+            child: CircularProgressIndicator(
+              color: Colors.white.withOpacity(0.5),
+              strokeWidth: 2,
+            ),
+          ),
+        ),
+      )),
+    );
+  }
+
+  Widget _buildErrorAppointments(String error) {
+    return Center(
+      child: Column(
+        children: [
+          Icon(
+            Icons.error_outline,
+            size: 48,
+            color: Colors.red.withOpacity(0.7),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Error loading appointments',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.white.withOpacity(0.7),
+            ),
+          ),
+          Text(
+            error,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.white.withOpacity(0.5),
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoadingStats() {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(child: _buildStatCard('Loading...', '...', Icons.event_available, Colors.blue)),
+            const SizedBox(width: 12),
+            Expanded(child: _buildStatCard('Loading...', '...', Icons.check_circle, Colors.green)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(child: _buildStatCard('Loading...', '...', Icons.schedule, Colors.orange)),
+            const SizedBox(width: 12),
+            Expanded(child: _buildStatCard('Loading...', '...', Icons.account_balance_wallet, Colors.purple)),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildErrorStats() {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(child: _buildStatCard('Total', '0', Icons.event_available, Colors.blue)),
+            const SizedBox(width: 12),
+            Expanded(child: _buildStatCard('Completed', '0', Icons.check_circle, Colors.green)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(child: _buildStatCard('Pending', '0', Icons.schedule, Colors.orange)),
+            const SizedBox(width: 12),
+            Expanded(child: _buildStatCard('Revenue', 'QAR 0', Icons.account_balance_wallet, Colors.purple)),
+          ],
+        ),
+      ],
+    );
+  }
+
 }

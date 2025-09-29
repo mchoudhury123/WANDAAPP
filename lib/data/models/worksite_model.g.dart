@@ -15,12 +15,10 @@ _$WorksiteModelImpl _$$WorksiteModelImplFromJson(Map<String, dynamic> json) =>
       address: json['address'] as String?,
       description: json['description'] as String?,
       active: json['active'] as bool?,
-      createdAt: const TimestampConverter().fromJson(
-        json['createdAt'] as Timestamp?,
-      ),
-      updatedAt: const TimestampConverter().fromJson(
-        json['updatedAt'] as Timestamp?,
-      ),
+      createdAt:
+          const TimestampConverter().fromJson(json['createdAt'] as Timestamp?),
+      updatedAt:
+          const TimestampConverter().fromJson(json['updatedAt'] as Timestamp?),
     );
 
 Map<String, dynamic> _$$WorksiteModelImplToJson(_$WorksiteModelImpl instance) =>

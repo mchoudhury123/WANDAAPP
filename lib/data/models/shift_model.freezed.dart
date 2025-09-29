@@ -12,8 +12,7 @@ part of 'shift_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 ShiftModel _$ShiftModelFromJson(Map<String, dynamic> json) {
   return _ShiftModel.fromJson(json);
@@ -49,21 +48,19 @@ mixin _$ShiftModel {
 /// @nodoc
 abstract class $ShiftModelCopyWith<$Res> {
   factory $ShiftModelCopyWith(
-    ShiftModel value,
-    $Res Function(ShiftModel) then,
-  ) = _$ShiftModelCopyWithImpl<$Res, ShiftModel>;
+          ShiftModel value, $Res Function(ShiftModel) then) =
+      _$ShiftModelCopyWithImpl<$Res, ShiftModel>;
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    String locationId,
-    @TimestampConverter() DateTime start,
-    @TimestampConverter() DateTime end,
-    String status,
-    String? notes,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      String locationId,
+      @TimestampConverter() DateTime start,
+      @TimestampConverter() DateTime end,
+      String status,
+      String? notes,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -91,56 +88,44 @@ class _$ShiftModelCopyWithImpl<$Res, $Val extends ShiftModel>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-            staffId:
-                null == staffId
-                    ? _value.staffId
-                    : staffId // ignore: cast_nullable_to_non_nullable
-                        as String,
-            locationId:
-                null == locationId
-                    ? _value.locationId
-                    : locationId // ignore: cast_nullable_to_non_nullable
-                        as String,
-            start:
-                null == start
-                    ? _value.start
-                    : start // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            end:
-                null == end
-                    ? _value.end
-                    : end // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            status:
-                null == status
-                    ? _value.status
-                    : status // ignore: cast_nullable_to_non_nullable
-                        as String,
-            notes:
-                freezed == notes
-                    ? _value.notes
-                    : notes // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-            updatedAt:
-                freezed == updatedAt
-                    ? _value.updatedAt
-                    : updatedAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      locationId: null == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as String,
+      start: null == start
+          ? _value.start
+          : start // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      end: null == end
+          ? _value.end
+          : end // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      notes: freezed == notes
+          ? _value.notes
+          : notes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
   }
 }
 
@@ -148,22 +133,20 @@ class _$ShiftModelCopyWithImpl<$Res, $Val extends ShiftModel>
 abstract class _$$ShiftModelImplCopyWith<$Res>
     implements $ShiftModelCopyWith<$Res> {
   factory _$$ShiftModelImplCopyWith(
-    _$ShiftModelImpl value,
-    $Res Function(_$ShiftModelImpl) then,
-  ) = __$$ShiftModelImplCopyWithImpl<$Res>;
+          _$ShiftModelImpl value, $Res Function(_$ShiftModelImpl) then) =
+      __$$ShiftModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    String locationId,
-    @TimestampConverter() DateTime start,
-    @TimestampConverter() DateTime end,
-    String status,
-    String? notes,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      String locationId,
+      @TimestampConverter() DateTime start,
+      @TimestampConverter() DateTime end,
+      String status,
+      String? notes,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -171,9 +154,8 @@ class __$$ShiftModelImplCopyWithImpl<$Res>
     extends _$ShiftModelCopyWithImpl<$Res, _$ShiftModelImpl>
     implements _$$ShiftModelImplCopyWith<$Res> {
   __$$ShiftModelImplCopyWithImpl(
-    _$ShiftModelImpl _value,
-    $Res Function(_$ShiftModelImpl) _then,
-  ) : super(_value, _then);
+      _$ShiftModelImpl _value, $Res Function(_$ShiftModelImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of ShiftModel
   /// with the given fields replaced by the non-null parameter values.
@@ -190,72 +172,60 @@ class __$$ShiftModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _$ShiftModelImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-        staffId:
-            null == staffId
-                ? _value.staffId
-                : staffId // ignore: cast_nullable_to_non_nullable
-                    as String,
-        locationId:
-            null == locationId
-                ? _value.locationId
-                : locationId // ignore: cast_nullable_to_non_nullable
-                    as String,
-        start:
-            null == start
-                ? _value.start
-                : start // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        end:
-            null == end
-                ? _value.end
-                : end // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        status:
-            null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                    as String,
-        notes:
-            freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-        updatedAt:
-            freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$ShiftModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      locationId: null == locationId
+          ? _value.locationId
+          : locationId // ignore: cast_nullable_to_non_nullable
+              as String,
+      start: null == start
+          ? _value.start
+          : start // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      end: null == end
+          ? _value.end
+          : end // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      notes: freezed == notes
+          ? _value.notes
+          : notes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$ShiftModelImpl implements _ShiftModel {
-  const _$ShiftModelImpl({
-    required this.id,
-    required this.staffId,
-    required this.locationId,
-    @TimestampConverter() required this.start,
-    @TimestampConverter() required this.end,
-    required this.status,
-    this.notes,
-    @TimestampConverter() this.createdAt,
-    @TimestampConverter() this.updatedAt,
-  });
+  const _$ShiftModelImpl(
+      {required this.id,
+      required this.staffId,
+      required this.locationId,
+      @TimestampConverter() required this.start,
+      @TimestampConverter() required this.end,
+      required this.status,
+      this.notes,
+      @TimestampConverter() this.createdAt,
+      @TimestampConverter() this.updatedAt});
 
   factory _$ShiftModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ShiftModelImplFromJson(json);
@@ -274,7 +244,7 @@ class _$ShiftModelImpl implements _ShiftModel {
   final DateTime end;
   @override
   final String status;
-  // scheduled, confirmed, completed, cancelled
+// scheduled, confirmed, completed, cancelled
   @override
   final String? notes;
   @override
@@ -310,18 +280,8 @@ class _$ShiftModelImpl implements _ShiftModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    staffId,
-    locationId,
-    start,
-    end,
-    status,
-    notes,
-    createdAt,
-    updatedAt,
-  );
+  int get hashCode => Object.hash(runtimeType, id, staffId, locationId, start,
+      end, status, notes, createdAt, updatedAt);
 
   /// Create a copy of ShiftModel
   /// with the given fields replaced by the non-null parameter values.
@@ -333,22 +293,23 @@ class _$ShiftModelImpl implements _ShiftModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$ShiftModelImplToJson(this);
+    return _$$ShiftModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _ShiftModel implements ShiftModel {
-  const factory _ShiftModel({
-    required final String id,
-    required final String staffId,
-    required final String locationId,
-    @TimestampConverter() required final DateTime start,
-    @TimestampConverter() required final DateTime end,
-    required final String status,
-    final String? notes,
-    @TimestampConverter() final DateTime? createdAt,
-    @TimestampConverter() final DateTime? updatedAt,
-  }) = _$ShiftModelImpl;
+  const factory _ShiftModel(
+      {required final String id,
+      required final String staffId,
+      required final String locationId,
+      @TimestampConverter() required final DateTime start,
+      @TimestampConverter() required final DateTime end,
+      required final String status,
+      final String? notes,
+      @TimestampConverter() final DateTime? createdAt,
+      @TimestampConverter() final DateTime? updatedAt}) = _$ShiftModelImpl;
 
   factory _ShiftModel.fromJson(Map<String, dynamic> json) =
       _$ShiftModelImpl.fromJson;

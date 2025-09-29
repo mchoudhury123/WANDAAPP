@@ -12,8 +12,7 @@ part of 'worksite_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 WorksiteModel _$WorksiteModelFromJson(Map<String, dynamic> json) {
   return _WorksiteModel.fromJson(json);
@@ -46,21 +45,19 @@ mixin _$WorksiteModel {
 /// @nodoc
 abstract class $WorksiteModelCopyWith<$Res> {
   factory $WorksiteModelCopyWith(
-    WorksiteModel value,
-    $Res Function(WorksiteModel) then,
-  ) = _$WorksiteModelCopyWithImpl<$Res, WorksiteModel>;
+          WorksiteModel value, $Res Function(WorksiteModel) then) =
+      _$WorksiteModelCopyWithImpl<$Res, WorksiteModel>;
   @useResult
-  $Res call({
-    String id,
-    String name,
-    GeoLocation geo,
-    double radiusMeters,
-    String? address,
-    String? description,
-    bool? active,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String name,
+      GeoLocation geo,
+      double radiusMeters,
+      String? address,
+      String? description,
+      bool? active,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 
   $GeoLocationCopyWith<$Res> get geo;
 }
@@ -90,56 +87,44 @@ class _$WorksiteModelCopyWithImpl<$Res, $Val extends WorksiteModel>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-            name:
-                null == name
-                    ? _value.name
-                    : name // ignore: cast_nullable_to_non_nullable
-                        as String,
-            geo:
-                null == geo
-                    ? _value.geo
-                    : geo // ignore: cast_nullable_to_non_nullable
-                        as GeoLocation,
-            radiusMeters:
-                null == radiusMeters
-                    ? _value.radiusMeters
-                    : radiusMeters // ignore: cast_nullable_to_non_nullable
-                        as double,
-            address:
-                freezed == address
-                    ? _value.address
-                    : address // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            description:
-                freezed == description
-                    ? _value.description
-                    : description // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            active:
-                freezed == active
-                    ? _value.active
-                    : active // ignore: cast_nullable_to_non_nullable
-                        as bool?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-            updatedAt:
-                freezed == updatedAt
-                    ? _value.updatedAt
-                    : updatedAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      geo: null == geo
+          ? _value.geo
+          : geo // ignore: cast_nullable_to_non_nullable
+              as GeoLocation,
+      radiusMeters: null == radiusMeters
+          ? _value.radiusMeters
+          : radiusMeters // ignore: cast_nullable_to_non_nullable
+              as double,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+      description: freezed == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
+              as String?,
+      active: freezed == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
   }
 
   /// Create a copy of WorksiteModel
@@ -157,22 +142,20 @@ class _$WorksiteModelCopyWithImpl<$Res, $Val extends WorksiteModel>
 abstract class _$$WorksiteModelImplCopyWith<$Res>
     implements $WorksiteModelCopyWith<$Res> {
   factory _$$WorksiteModelImplCopyWith(
-    _$WorksiteModelImpl value,
-    $Res Function(_$WorksiteModelImpl) then,
-  ) = __$$WorksiteModelImplCopyWithImpl<$Res>;
+          _$WorksiteModelImpl value, $Res Function(_$WorksiteModelImpl) then) =
+      __$$WorksiteModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String name,
-    GeoLocation geo,
-    double radiusMeters,
-    String? address,
-    String? description,
-    bool? active,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String name,
+      GeoLocation geo,
+      double radiusMeters,
+      String? address,
+      String? description,
+      bool? active,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 
   @override
   $GeoLocationCopyWith<$Res> get geo;
@@ -183,9 +166,8 @@ class __$$WorksiteModelImplCopyWithImpl<$Res>
     extends _$WorksiteModelCopyWithImpl<$Res, _$WorksiteModelImpl>
     implements _$$WorksiteModelImplCopyWith<$Res> {
   __$$WorksiteModelImplCopyWithImpl(
-    _$WorksiteModelImpl _value,
-    $Res Function(_$WorksiteModelImpl) _then,
-  ) : super(_value, _then);
+      _$WorksiteModelImpl _value, $Res Function(_$WorksiteModelImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of WorksiteModel
   /// with the given fields replaced by the non-null parameter values.
@@ -202,72 +184,60 @@ class __$$WorksiteModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _$WorksiteModelImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-        name:
-            null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                    as String,
-        geo:
-            null == geo
-                ? _value.geo
-                : geo // ignore: cast_nullable_to_non_nullable
-                    as GeoLocation,
-        radiusMeters:
-            null == radiusMeters
-                ? _value.radiusMeters
-                : radiusMeters // ignore: cast_nullable_to_non_nullable
-                    as double,
-        address:
-            freezed == address
-                ? _value.address
-                : address // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        description:
-            freezed == description
-                ? _value.description
-                : description // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        active:
-            freezed == active
-                ? _value.active
-                : active // ignore: cast_nullable_to_non_nullable
-                    as bool?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-        updatedAt:
-            freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$WorksiteModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      geo: null == geo
+          ? _value.geo
+          : geo // ignore: cast_nullable_to_non_nullable
+              as GeoLocation,
+      radiusMeters: null == radiusMeters
+          ? _value.radiusMeters
+          : radiusMeters // ignore: cast_nullable_to_non_nullable
+              as double,
+      address: freezed == address
+          ? _value.address
+          : address // ignore: cast_nullable_to_non_nullable
+              as String?,
+      description: freezed == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
+              as String?,
+      active: freezed == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$WorksiteModelImpl implements _WorksiteModel {
-  const _$WorksiteModelImpl({
-    required this.id,
-    required this.name,
-    required this.geo,
-    required this.radiusMeters,
-    this.address,
-    this.description,
-    this.active,
-    @TimestampConverter() this.createdAt,
-    @TimestampConverter() this.updatedAt,
-  });
+  const _$WorksiteModelImpl(
+      {required this.id,
+      required this.name,
+      required this.geo,
+      required this.radiusMeters,
+      this.address,
+      this.description,
+      this.active,
+      @TimestampConverter() this.createdAt,
+      @TimestampConverter() this.updatedAt});
 
   factory _$WorksiteModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$WorksiteModelImplFromJson(json);
@@ -320,18 +290,8 @@ class _$WorksiteModelImpl implements _WorksiteModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    geo,
-    radiusMeters,
-    address,
-    description,
-    active,
-    createdAt,
-    updatedAt,
-  );
+  int get hashCode => Object.hash(runtimeType, id, name, geo, radiusMeters,
+      address, description, active, createdAt, updatedAt);
 
   /// Create a copy of WorksiteModel
   /// with the given fields replaced by the non-null parameter values.
@@ -343,22 +303,23 @@ class _$WorksiteModelImpl implements _WorksiteModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$WorksiteModelImplToJson(this);
+    return _$$WorksiteModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _WorksiteModel implements WorksiteModel {
-  const factory _WorksiteModel({
-    required final String id,
-    required final String name,
-    required final GeoLocation geo,
-    required final double radiusMeters,
-    final String? address,
-    final String? description,
-    final bool? active,
-    @TimestampConverter() final DateTime? createdAt,
-    @TimestampConverter() final DateTime? updatedAt,
-  }) = _$WorksiteModelImpl;
+  const factory _WorksiteModel(
+      {required final String id,
+      required final String name,
+      required final GeoLocation geo,
+      required final double radiusMeters,
+      final String? address,
+      final String? description,
+      final bool? active,
+      @TimestampConverter() final DateTime? createdAt,
+      @TimestampConverter() final DateTime? updatedAt}) = _$WorksiteModelImpl;
 
   factory _WorksiteModel.fromJson(Map<String, dynamic> json) =
       _$WorksiteModelImpl.fromJson;

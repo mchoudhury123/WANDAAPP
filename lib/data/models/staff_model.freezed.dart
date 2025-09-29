@@ -12,8 +12,7 @@ part of 'staff_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 StaffModel _$StaffModelFromJson(Map<String, dynamic> json) {
   return _StaffModel.fromJson(json);
@@ -48,23 +47,21 @@ mixin _$StaffModel {
 /// @nodoc
 abstract class $StaffModelCopyWith<$Res> {
   factory $StaffModelCopyWith(
-    StaffModel value,
-    $Res Function(StaffModel) then,
-  ) = _$StaffModelCopyWithImpl<$Res, StaffModel>;
+          StaffModel value, $Res Function(StaffModel) then) =
+      _$StaffModelCopyWithImpl<$Res, StaffModel>;
   @useResult
-  $Res call({
-    String id,
-    String role,
-    bool active,
-    String? defaultWorksiteId,
-    String? displayName,
-    String? firstName,
-    String? lastName,
-    String? email,
-    String? phone,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String role,
+      bool active,
+      String? defaultWorksiteId,
+      String? displayName,
+      String? firstName,
+      String? lastName,
+      String? email,
+      String? phone,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -94,66 +91,52 @@ class _$StaffModelCopyWithImpl<$Res, $Val extends StaffModel>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-            role:
-                null == role
-                    ? _value.role
-                    : role // ignore: cast_nullable_to_non_nullable
-                        as String,
-            active:
-                null == active
-                    ? _value.active
-                    : active // ignore: cast_nullable_to_non_nullable
-                        as bool,
-            defaultWorksiteId:
-                freezed == defaultWorksiteId
-                    ? _value.defaultWorksiteId
-                    : defaultWorksiteId // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            displayName:
-                freezed == displayName
-                    ? _value.displayName
-                    : displayName // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            firstName:
-                freezed == firstName
-                    ? _value.firstName
-                    : firstName // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            lastName:
-                freezed == lastName
-                    ? _value.lastName
-                    : lastName // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            email:
-                freezed == email
-                    ? _value.email
-                    : email // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            phone:
-                freezed == phone
-                    ? _value.phone
-                    : phone // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-            updatedAt:
-                freezed == updatedAt
-                    ? _value.updatedAt
-                    : updatedAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      role: null == role
+          ? _value.role
+          : role // ignore: cast_nullable_to_non_nullable
+              as String,
+      active: null == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool,
+      defaultWorksiteId: freezed == defaultWorksiteId
+          ? _value.defaultWorksiteId
+          : defaultWorksiteId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      firstName: freezed == firstName
+          ? _value.firstName
+          : firstName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastName: freezed == lastName
+          ? _value.lastName
+          : lastName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      phone: freezed == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
   }
 }
 
@@ -161,24 +144,22 @@ class _$StaffModelCopyWithImpl<$Res, $Val extends StaffModel>
 abstract class _$$StaffModelImplCopyWith<$Res>
     implements $StaffModelCopyWith<$Res> {
   factory _$$StaffModelImplCopyWith(
-    _$StaffModelImpl value,
-    $Res Function(_$StaffModelImpl) then,
-  ) = __$$StaffModelImplCopyWithImpl<$Res>;
+          _$StaffModelImpl value, $Res Function(_$StaffModelImpl) then) =
+      __$$StaffModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String role,
-    bool active,
-    String? defaultWorksiteId,
-    String? displayName,
-    String? firstName,
-    String? lastName,
-    String? email,
-    String? phone,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String role,
+      bool active,
+      String? defaultWorksiteId,
+      String? displayName,
+      String? firstName,
+      String? lastName,
+      String? email,
+      String? phone,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -186,9 +167,8 @@ class __$$StaffModelImplCopyWithImpl<$Res>
     extends _$StaffModelCopyWithImpl<$Res, _$StaffModelImpl>
     implements _$$StaffModelImplCopyWith<$Res> {
   __$$StaffModelImplCopyWithImpl(
-    _$StaffModelImpl _value,
-    $Res Function(_$StaffModelImpl) _then,
-  ) : super(_value, _then);
+      _$StaffModelImpl _value, $Res Function(_$StaffModelImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of StaffModel
   /// with the given fields replaced by the non-null parameter values.
@@ -207,84 +187,70 @@ class __$$StaffModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _$StaffModelImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-        role:
-            null == role
-                ? _value.role
-                : role // ignore: cast_nullable_to_non_nullable
-                    as String,
-        active:
-            null == active
-                ? _value.active
-                : active // ignore: cast_nullable_to_non_nullable
-                    as bool,
-        defaultWorksiteId:
-            freezed == defaultWorksiteId
-                ? _value.defaultWorksiteId
-                : defaultWorksiteId // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        displayName:
-            freezed == displayName
-                ? _value.displayName
-                : displayName // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        firstName:
-            freezed == firstName
-                ? _value.firstName
-                : firstName // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        lastName:
-            freezed == lastName
-                ? _value.lastName
-                : lastName // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        email:
-            freezed == email
-                ? _value.email
-                : email // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        phone:
-            freezed == phone
-                ? _value.phone
-                : phone // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-        updatedAt:
-            freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$StaffModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      role: null == role
+          ? _value.role
+          : role // ignore: cast_nullable_to_non_nullable
+              as String,
+      active: null == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool,
+      defaultWorksiteId: freezed == defaultWorksiteId
+          ? _value.defaultWorksiteId
+          : defaultWorksiteId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      firstName: freezed == firstName
+          ? _value.firstName
+          : firstName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      lastName: freezed == lastName
+          ? _value.lastName
+          : lastName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      phone: freezed == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$StaffModelImpl implements _StaffModel {
-  const _$StaffModelImpl({
-    required this.id,
-    required this.role,
-    this.active = true,
-    this.defaultWorksiteId,
-    this.displayName,
-    this.firstName,
-    this.lastName,
-    this.email,
-    this.phone,
-    @TimestampConverter() this.createdAt,
-    @TimestampConverter() this.updatedAt,
-  });
+  const _$StaffModelImpl(
+      {required this.id,
+      required this.role,
+      this.active = true,
+      this.defaultWorksiteId,
+      this.displayName,
+      this.firstName,
+      this.lastName,
+      this.email,
+      this.phone,
+      @TimestampConverter() this.createdAt,
+      @TimestampConverter() this.updatedAt});
 
   factory _$StaffModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$StaffModelImplFromJson(json);
@@ -347,19 +313,18 @@ class _$StaffModelImpl implements _StaffModel {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    role,
-    active,
-    defaultWorksiteId,
-    displayName,
-    firstName,
-    lastName,
-    email,
-    phone,
-    createdAt,
-    updatedAt,
-  );
+      runtimeType,
+      id,
+      role,
+      active,
+      defaultWorksiteId,
+      displayName,
+      firstName,
+      lastName,
+      email,
+      phone,
+      createdAt,
+      updatedAt);
 
   /// Create a copy of StaffModel
   /// with the given fields replaced by the non-null parameter values.
@@ -371,24 +336,25 @@ class _$StaffModelImpl implements _StaffModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$StaffModelImplToJson(this);
+    return _$$StaffModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _StaffModel implements StaffModel {
-  const factory _StaffModel({
-    required final String id,
-    required final String role,
-    final bool active,
-    final String? defaultWorksiteId,
-    final String? displayName,
-    final String? firstName,
-    final String? lastName,
-    final String? email,
-    final String? phone,
-    @TimestampConverter() final DateTime? createdAt,
-    @TimestampConverter() final DateTime? updatedAt,
-  }) = _$StaffModelImpl;
+  const factory _StaffModel(
+      {required final String id,
+      required final String role,
+      final bool active,
+      final String? defaultWorksiteId,
+      final String? displayName,
+      final String? firstName,
+      final String? lastName,
+      final String? email,
+      final String? phone,
+      @TimestampConverter() final DateTime? createdAt,
+      @TimestampConverter() final DateTime? updatedAt}) = _$StaffModelImpl;
 
   factory _StaffModel.fromJson(Map<String, dynamic> json) =
       _$StaffModelImpl.fromJson;

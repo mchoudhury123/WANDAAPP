@@ -12,8 +12,7 @@ part of 'holiday_request_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 HolidayRequestModel _$HolidayRequestModelFromJson(Map<String, dynamic> json) {
   return _HolidayRequestModel.fromJson(json);
@@ -50,22 +49,20 @@ mixin _$HolidayRequestModel {
 /// @nodoc
 abstract class $HolidayRequestModelCopyWith<$Res> {
   factory $HolidayRequestModelCopyWith(
-    HolidayRequestModel value,
-    $Res Function(HolidayRequestModel) then,
-  ) = _$HolidayRequestModelCopyWithImpl<$Res, HolidayRequestModel>;
+          HolidayRequestModel value, $Res Function(HolidayRequestModel) then) =
+      _$HolidayRequestModelCopyWithImpl<$Res, HolidayRequestModel>;
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    String staffName,
-    @TimestampConverter() DateTime startDate,
-    @TimestampConverter() DateTime endDate,
-    String reason,
-    String status,
-    String? managerNotes,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      String staffName,
+      @TimestampConverter() DateTime startDate,
+      @TimestampConverter() DateTime endDate,
+      String reason,
+      String status,
+      String? managerNotes,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
@@ -94,95 +91,79 @@ class _$HolidayRequestModelCopyWithImpl<$Res, $Val extends HolidayRequestModel>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _value.copyWith(
-            id:
-                null == id
-                    ? _value.id
-                    : id // ignore: cast_nullable_to_non_nullable
-                        as String,
-            staffId:
-                null == staffId
-                    ? _value.staffId
-                    : staffId // ignore: cast_nullable_to_non_nullable
-                        as String,
-            staffName:
-                null == staffName
-                    ? _value.staffName
-                    : staffName // ignore: cast_nullable_to_non_nullable
-                        as String,
-            startDate:
-                null == startDate
-                    ? _value.startDate
-                    : startDate // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            endDate:
-                null == endDate
-                    ? _value.endDate
-                    : endDate // ignore: cast_nullable_to_non_nullable
-                        as DateTime,
-            reason:
-                null == reason
-                    ? _value.reason
-                    : reason // ignore: cast_nullable_to_non_nullable
-                        as String,
-            status:
-                null == status
-                    ? _value.status
-                    : status // ignore: cast_nullable_to_non_nullable
-                        as String,
-            managerNotes:
-                freezed == managerNotes
-                    ? _value.managerNotes
-                    : managerNotes // ignore: cast_nullable_to_non_nullable
-                        as String?,
-            createdAt:
-                freezed == createdAt
-                    ? _value.createdAt
-                    : createdAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-            updatedAt:
-                freezed == updatedAt
-                    ? _value.updatedAt
-                    : updatedAt // ignore: cast_nullable_to_non_nullable
-                        as DateTime?,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffName: null == staffName
+          ? _value.staffName
+          : staffName // ignore: cast_nullable_to_non_nullable
+              as String,
+      startDate: null == startDate
+          ? _value.startDate
+          : startDate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      endDate: null == endDate
+          ? _value.endDate
+          : endDate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      reason: null == reason
+          ? _value.reason
+          : reason // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      managerNotes: freezed == managerNotes
+          ? _value.managerNotes
+          : managerNotes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
   }
 }
 
 /// @nodoc
 abstract class _$$HolidayRequestModelImplCopyWith<$Res>
     implements $HolidayRequestModelCopyWith<$Res> {
-  factory _$$HolidayRequestModelImplCopyWith(
-    _$HolidayRequestModelImpl value,
-    $Res Function(_$HolidayRequestModelImpl) then,
-  ) = __$$HolidayRequestModelImplCopyWithImpl<$Res>;
+  factory _$$HolidayRequestModelImplCopyWith(_$HolidayRequestModelImpl value,
+          $Res Function(_$HolidayRequestModelImpl) then) =
+      __$$HolidayRequestModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    String id,
-    String staffId,
-    String staffName,
-    @TimestampConverter() DateTime startDate,
-    @TimestampConverter() DateTime endDate,
-    String reason,
-    String status,
-    String? managerNotes,
-    @TimestampConverter() DateTime? createdAt,
-    @TimestampConverter() DateTime? updatedAt,
-  });
+  $Res call(
+      {String id,
+      String staffId,
+      String staffName,
+      @TimestampConverter() DateTime startDate,
+      @TimestampConverter() DateTime endDate,
+      String reason,
+      String status,
+      String? managerNotes,
+      @TimestampConverter() DateTime? createdAt,
+      @TimestampConverter() DateTime? updatedAt});
 }
 
 /// @nodoc
 class __$$HolidayRequestModelImplCopyWithImpl<$Res>
     extends _$HolidayRequestModelCopyWithImpl<$Res, _$HolidayRequestModelImpl>
     implements _$$HolidayRequestModelImplCopyWith<$Res> {
-  __$$HolidayRequestModelImplCopyWithImpl(
-    _$HolidayRequestModelImpl _value,
-    $Res Function(_$HolidayRequestModelImpl) _then,
-  ) : super(_value, _then);
+  __$$HolidayRequestModelImplCopyWithImpl(_$HolidayRequestModelImpl _value,
+      $Res Function(_$HolidayRequestModelImpl) _then)
+      : super(_value, _then);
 
   /// Create a copy of HolidayRequestModel
   /// with the given fields replaced by the non-null parameter values.
@@ -200,78 +181,65 @@ class __$$HolidayRequestModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
   }) {
-    return _then(
-      _$HolidayRequestModelImpl(
-        id:
-            null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                    as String,
-        staffId:
-            null == staffId
-                ? _value.staffId
-                : staffId // ignore: cast_nullable_to_non_nullable
-                    as String,
-        staffName:
-            null == staffName
-                ? _value.staffName
-                : staffName // ignore: cast_nullable_to_non_nullable
-                    as String,
-        startDate:
-            null == startDate
-                ? _value.startDate
-                : startDate // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        endDate:
-            null == endDate
-                ? _value.endDate
-                : endDate // ignore: cast_nullable_to_non_nullable
-                    as DateTime,
-        reason:
-            null == reason
-                ? _value.reason
-                : reason // ignore: cast_nullable_to_non_nullable
-                    as String,
-        status:
-            null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                    as String,
-        managerNotes:
-            freezed == managerNotes
-                ? _value.managerNotes
-                : managerNotes // ignore: cast_nullable_to_non_nullable
-                    as String?,
-        createdAt:
-            freezed == createdAt
-                ? _value.createdAt
-                : createdAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-        updatedAt:
-            freezed == updatedAt
-                ? _value.updatedAt
-                : updatedAt // ignore: cast_nullable_to_non_nullable
-                    as DateTime?,
-      ),
-    );
+    return _then(_$HolidayRequestModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffId: null == staffId
+          ? _value.staffId
+          : staffId // ignore: cast_nullable_to_non_nullable
+              as String,
+      staffName: null == staffName
+          ? _value.staffName
+          : staffName // ignore: cast_nullable_to_non_nullable
+              as String,
+      startDate: null == startDate
+          ? _value.startDate
+          : startDate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      endDate: null == endDate
+          ? _value.endDate
+          : endDate // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      reason: null == reason
+          ? _value.reason
+          : reason // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      managerNotes: freezed == managerNotes
+          ? _value.managerNotes
+          : managerNotes // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$HolidayRequestModelImpl implements _HolidayRequestModel {
-  const _$HolidayRequestModelImpl({
-    required this.id,
-    required this.staffId,
-    required this.staffName,
-    @TimestampConverter() required this.startDate,
-    @TimestampConverter() required this.endDate,
-    required this.reason,
-    required this.status,
-    this.managerNotes,
-    @TimestampConverter() this.createdAt,
-    @TimestampConverter() this.updatedAt,
-  });
+  const _$HolidayRequestModelImpl(
+      {required this.id,
+      required this.staffId,
+      required this.staffName,
+      @TimestampConverter() required this.startDate,
+      @TimestampConverter() required this.endDate,
+      required this.reason,
+      required this.status,
+      this.managerNotes,
+      @TimestampConverter() this.createdAt,
+      @TimestampConverter() this.updatedAt});
 
   factory _$HolidayRequestModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$HolidayRequestModelImplFromJson(json);
@@ -292,7 +260,7 @@ class _$HolidayRequestModelImpl implements _HolidayRequestModel {
   final String reason;
   @override
   final String status;
-  // pending, approved, rejected
+// pending, approved, rejected
   @override
   final String? managerNotes;
   @override
@@ -331,19 +299,8 @@ class _$HolidayRequestModelImpl implements _HolidayRequestModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    staffId,
-    staffName,
-    startDate,
-    endDate,
-    reason,
-    status,
-    managerNotes,
-    createdAt,
-    updatedAt,
-  );
+  int get hashCode => Object.hash(runtimeType, id, staffId, staffName,
+      startDate, endDate, reason, status, managerNotes, createdAt, updatedAt);
 
   /// Create a copy of HolidayRequestModel
   /// with the given fields replaced by the non-null parameter values.
@@ -352,29 +309,29 @@ class _$HolidayRequestModelImpl implements _HolidayRequestModel {
   @pragma('vm:prefer-inline')
   _$$HolidayRequestModelImplCopyWith<_$HolidayRequestModelImpl> get copyWith =>
       __$$HolidayRequestModelImplCopyWithImpl<_$HolidayRequestModelImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$HolidayRequestModelImplToJson(this);
+    return _$$HolidayRequestModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _HolidayRequestModel implements HolidayRequestModel {
-  const factory _HolidayRequestModel({
-    required final String id,
-    required final String staffId,
-    required final String staffName,
-    @TimestampConverter() required final DateTime startDate,
-    @TimestampConverter() required final DateTime endDate,
-    required final String reason,
-    required final String status,
-    final String? managerNotes,
-    @TimestampConverter() final DateTime? createdAt,
-    @TimestampConverter() final DateTime? updatedAt,
-  }) = _$HolidayRequestModelImpl;
+  const factory _HolidayRequestModel(
+          {required final String id,
+          required final String staffId,
+          required final String staffName,
+          @TimestampConverter() required final DateTime startDate,
+          @TimestampConverter() required final DateTime endDate,
+          required final String reason,
+          required final String status,
+          final String? managerNotes,
+          @TimestampConverter() final DateTime? createdAt,
+          @TimestampConverter() final DateTime? updatedAt}) =
+      _$HolidayRequestModelImpl;
 
   factory _HolidayRequestModel.fromJson(Map<String, dynamic> json) =
       _$HolidayRequestModelImpl.fromJson;

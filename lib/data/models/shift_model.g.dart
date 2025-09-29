@@ -15,12 +15,10 @@ _$ShiftModelImpl _$$ShiftModelImplFromJson(Map<String, dynamic> json) =>
       end: DateTime.parse(json['end'] as String),
       status: json['status'] as String,
       notes: json['notes'] as String?,
-      createdAt: const TimestampConverter().fromJson(
-        json['createdAt'] as Timestamp?,
-      ),
-      updatedAt: const TimestampConverter().fromJson(
-        json['updatedAt'] as Timestamp?,
-      ),
+      createdAt:
+          const TimestampConverter().fromJson(json['createdAt'] as Timestamp?),
+      updatedAt:
+          const TimestampConverter().fromJson(json['updatedAt'] as Timestamp?),
     );
 
 Map<String, dynamic> _$$ShiftModelImplToJson(_$ShiftModelImpl instance) =>

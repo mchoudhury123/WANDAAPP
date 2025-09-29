@@ -23,7 +23,8 @@ class ProfileScreen extends ConsumerWidget {
             ],
           ),
         ),
-        child: Column(
+        child: SafeArea(
+          child: Column(
           children: [
             // Custom App Bar
             Container(
@@ -117,6 +118,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

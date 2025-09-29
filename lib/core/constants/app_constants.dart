@@ -2,6 +2,7 @@ class AppConstants {
   // Firebase Collections
   static const String staffCollection = 'staff';
   static const String shiftsCollection = 'shifts';
+  static const String publishedRotasCollection = 'published_rotas';
   static const String timeClockCollection = 'timeClock';
   static const String worksitesCollection = 'worksites';
   static const String payrollCollection = 'payroll';

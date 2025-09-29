@@ -17,12 +17,10 @@ _$StaffModelImpl _$$StaffModelImplFromJson(Map<String, dynamic> json) =>
       lastName: json['lastName'] as String?,
       email: json['email'] as String?,
       phone: json['phone'] as String?,
-      createdAt: const TimestampConverter().fromJson(
-        json['createdAt'] as Timestamp?,
-      ),
-      updatedAt: const TimestampConverter().fromJson(
-        json['updatedAt'] as Timestamp?,
-      ),
+      createdAt:
+          const TimestampConverter().fromJson(json['createdAt'] as Timestamp?),
+      updatedAt:
+          const TimestampConverter().fromJson(json['updatedAt'] as Timestamp?),
     );
 
 Map<String, dynamic> _$$StaffModelImplToJson(_$StaffModelImpl instance) =>
